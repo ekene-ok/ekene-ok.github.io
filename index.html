@@ -41,17 +41,23 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 .note{font-size:14px;opacity:.85;margin-top:18px}
 @media(max-width:760px){.ask,.got{grid-template-columns:minmax(0,1fr)}.play{grid-template-columns:minmax(0,1fr) auto}.play input{grid-column:1/-1;grid-row:2}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.m{display:none}
+@media(max-width:600px){.m{display:inline}.d{display:none}.in{padding-inline:20px}.game{padding-block:44px}
+.ask{gap:16px}h1,h2{font-size:34px;line-height:1.08}output{font-size:48px}.play{gap:4px 16px}
+.got{gap:24px}.got strong.n{font-size:76px}.note{margin-top:24px}}
 </style></head><body>
 <style>
 #a{background:var(--road);color:#fff;padding-top:0}
 #a .top{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding-block:18px;}
 #a .top b{font-weight:800}#a nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px 6px;margin-bottom:clamp(20px,3vw,36px)}#a nav a{flex:none;padding:9px 16px 7px;border-radius:8px;background:#fff2;text-decoration:none;font-weight:600}#a nav a:hover{background:#fff4}#a canvas{margin-block:clamp(20px,2.6vw,34px)}
+@media(max-width:600px){#a{display:flex;flex-direction:column;padding-top:0}#a .top{width:100%;margin:0;padding-block:20px 28px;align-items:baseline;font-size:16px}#a .role{display:block}#a canvas{margin-block:24px 16px}
+#a nav{order:9;width:100%;flex-wrap:wrap;overflow:visible;margin:32px 0 0;padding-block:0}#a nav::before{content:"Jump to a question";flex:0 0 100%;font-weight:800}}
 </style>
 <section class="game" id="a">
-<header class="in top"><span><b>Ekene Okafor</b>, Revenue Growth and Strategy, Toronto</span><a href="#answers" id="hurry">In a hurry? See the answers</a></header>
+<header class="in top"><span><b>Ekene Okafor</b><span class="d">, </span><span class="role">Revenue Growth and Strategy, Toronto</span></span><a href="#answers" id="hurry">In a hurry? See the answers</a></header>
 <nav class="in" aria-label="Jump to a question"><a href="#a">Pricing</a><a href="#b">Lead routing</a><a href="#f">Forecasting</a><a href="#c">Customer emails</a><a href="#g">Offer targeting</a><a href="#h">Operations</a></nav>
 <div class="in ask"><div><h1>Take a guess: how much of this lot is stuck?</h1></div>
-<p>A used car retailer has 600 parking spots. Cars that never sell are 16% of the cars it buys. Drag across the lot to show how much space you think they take up.</p></div>
+<p>A used car retailer has 600 parking spots. Cars that never sell are 16% of the cars it buys. Drag across the lot to show how much space you think they take up.<span class="m"> Each car here stands for 6 spots.</span></p></div>
 <canvas id="lot" height="380" role="img" aria-label="A parking lot with 600 cars. Red cars show the share taken up by cars that never sell."></canvas>
 <div class="in"><div class="play"><output id="ao" for="ar">16%</output><input id="ar" type="range" min="0" max="100" value="16" aria-label="Share of the lot"><button>Check my guess</button></div>
 <div class="got" hidden aria-live="polite"><div><strong class="n">34%</strong><span class="off"></span><button>Guess again</button></div>
@@ -65,7 +71,7 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 </style>
 <section class="game" id="b">
 <div class="in ask"><h2>How many of these leads did nobody pick up?</h2>
-<p>Each balloon is a good sales lead, 371 in all. Someone in sales should have been holding every string. Drag to guess how many had no one.</p></div>
+<p><span class="d">Each balloon is a good sales lead, 371 in all.</span><span class="m">These balloons are 371 good sales leads, with 5 leads in each.</span> Someone in sales should have been holding every string. Drag to guess how many had no one.</p></div>
 <canvas id="sky" height="430" role="img" aria-label="371 balloons in the sky. Red balloons show leads that nobody owned."></canvas>
 <div class="foot"><div class="in"><div class="play"><output id="bo" for="br">40</output><input id="br" type="range" min="0" max="371" value="40" aria-label="Number of leads with no owner"><button>Check my guess</button></div>
 <div class="got" hidden aria-live="polite"><div><strong class="n">158</strong><span class="off"></span><button>Guess again</button></div>
@@ -90,7 +96,7 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 #c{background:var(--pink)}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:center}
 .side{display:grid;gap:22px}.side .got{grid-template-columns:minmax(0,1fr)}.two svg{width:100%;max-height:560px;display:block;touch-action:pan-y}
 #letter{cursor:ns-resize;touch-action:none}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.flip svg{order:-1}.two svg{max-height:420px}}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}.flip svg{order:-1}.two svg{max-height:330px}}
 </style>
 <section class="game" id="c"><div class="in two">
 <svg viewBox="0 0 480 520" id="mail" role="img" aria-label="A letter coming out of an envelope. The more of it that shows, the more customers the emails kept.">
@@ -125,7 +131,7 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 </style>
 <section class="game" id="h">
 <div class="in ask"><h2>How many courier hours can you cut and still deliver dinner on time?</h2>
-<p>Each dot is one courier working one hour. With the same crew all day, it takes 364 hours to get food there on time. Drag to move couriers to the lunch and dinner rush and cut the rest.</p></div>
+<p><span class="d">Each dot is one courier working one hour.</span><span class="m">Each dot is 2 couriers working one hour.</span> With the same crew all day, it takes 364 hours to get food there on time. Drag to move couriers to the lunch and dinner rush and cut the rest.</p></div>
 <div class="in"><canvas id="crew" height="360" role="img" aria-label="Couriers working each hour from 10 am to 10 pm, against orders coming in."></canvas>
 <div class="ctl"><div class="play"><output id="ho" for="hr">0%</output><input id="hr" type="range" min="0" max="70" value="0" aria-label="Share of courier hours cut"><button>Check my guess</button></div>
 <div class="got" hidden aria-live="polite"><div><strong class="n">30%</strong><span class="off"></span><button>Guess again</button></div>
@@ -158,43 +164,44 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 <ul><li><a href="https://github.com/ekene-ok">All my projects on GitHub</a></li><li><a href="https://linkedin.com/in/cnokafor">LinkedIn</a></li><li><a href="mailto:ecnokafor@gmail.com">ecnokafor@gmail.com</a></li></ul></div></footer>
 <script>{
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sm=()=>innerWidth<=600;
 const rnd=i=>{const x=Math.sin(i*127.1+11.7)*43758.5453;return x-Math.floor(x)};
 const fit=(c,h)=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth;c.width=w*d;c.height=h*d;c.style.height=h+'px';const g=c.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);return[g,w]};
 const box=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
 const tag=(g,x,w,y,s)=>{g.font='800 15px Overpass,Arial';const t=g.measureText(s).width+20,l=Math.max(6,Math.min(w-t-6,x-t/2));g.fillStyle='#fff';box(g,l,y,t,30,6);g.fillStyle='#1c1e27';g.fillText(s,l+10,y+20.5)};
 const line=(g,x,h)=>{g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([9,7]);g.beginPath();g.moveTo(x,0);g.lineTo(x,h);g.stroke();g.setLineDash([])};
 const paint=['#f3f1ec','#c8ced8','#9fb4c9','#e4d9c5','#aeb2ba','#dfe6ea'];
-function lot(v,s){const c=$('lot'),W=c.clientWidth,cols=W>1000?75:W>560?50:40,rows=600/cols,cw=W/cols,ch=cw*1.85,lane=cw*1.15;
- const y=r=>lane*.6+r*ch+Math.floor((r+1)/2)*lane,H=y(rows-1)+ch+lane*.6,[g]=fit(c,H),n=Math.round(v*6);
+function lot(v,s){const c=$('lot'),W=c.clientWidth,N=sm()?100:600,cols=sm()?20:W>1000?75:50,rows=N/cols,cw=W/cols,ch=cw*1.85,lane=cw*1.15;
+ const y=r=>lane*.6+r*ch+Math.floor((r+1)/2)*lane,H=y(rows-1)+ch+lane*.6,[g]=fit(c,H),n=Math.round(v*N/100);
  g.fillStyle='#3b3f4b';g.fillRect(0,0,W,H);
- for(let i=0;i<600;i++){const q=Math.floor(i/rows),r=i%rows,x=q*cw,t=y(r),hot=i<n;
+ for(let i=0;i<N;i++){const q=Math.floor(i/rows),r=i%rows,x=q*cw,t=y(r),hot=i<n;
   g.fillStyle='#ffffff70';g.fillRect(x-.6,t,1.2,ch);
   const p=cw*.15,bw=cw-2*p,bh=ch*.84,by=t+ch*.08;
   g.fillStyle='#0003';box(g,x+p+cw*.07,by+cw*.09,bw,bh,bw*.32);
   g.fillStyle=hot?'#ff5d3d':paint[Math.floor(rnd(i)*6)];box(g,x+p,by,bw,bh,bw*.32);
   g.fillStyle=hot?'#8e2413':'#4a5160';box(g,x+p+bw*.13,by+bh*.24,bw*.74,bh*.15,bw*.1);box(g,x+p+bw*.17,by+bh*.76,bw*.66,bh*.1,bw*.08)}
- if(s.done){const x=Math.round(s.g*6/rows)*cw;line(g,x,H);tag(g,x,W,8,'Your guess: '+s.g+'%')}}
-let pts=[],pw=0;const SH=()=>innerWidth<600?380:430;
-function place(W,H){if(pw===W+H)return;pw=W+H;let s=60,a;do{s-=.4;a=[];const dy=s*.86;for(let r=0;30+r*dy<H*.72;r++)for(let x=s*.7+(r%2)*s/2;x<W-s*.5;x+=s)a.push([x,30+r*dy])}while(a.length<371);
- a=a.map((p,i)=>[p[0]+(rnd(i)-.5)*s*.3,p[1]+(rnd(i+900)-.5)*s*.3,rnd(i+77),s]);a.sort((m,n)=>m[2]-n[2]);pts=a.slice(0,371).sort((m,n)=>m[0]-n[0])}
+ if(s.done){const x=Math.round(s.g*N/100/rows)*cw;line(g,x,H);tag(g,x,W,8,'Your guess: '+s.g+'%')}}
+let pts=[],pw=0;const SH=()=>sm()?340:430,per=()=>sm()?5:1,cnt=()=>Math.round(371/per());
+function place(W,H){if(pw===W+H)return;pw=W+H;let s=60,a;do{s-=.4;a=[];const dy=s*.86;for(let r=0;30+r*dy<H*.72;r++)for(let x=s*.7+(r%2)*s/2;x<W-s*.5;x+=s)a.push([x,30+r*dy])}while(a.length<cnt());
+ a=a.map((p,i)=>[p[0]+(rnd(i)-.5)*s*.3,p[1]+(rnd(i+900)-.5)*s*.3,rnd(i+77),s]);a.sort((m,n)=>m[2]-n[2]);pts=a.slice(0,cnt()).sort((m,n)=>m[0]-n[0])}
 const bal=['#fff','#f7d774','#4a7fc1','#e9f3fb','#f3b2c0'];
-function sky(v,s,k=0){const c=$('sky'),H=SH(),[g,W]=fit(c,H);place(W,H);const n=Math.round(v);
+function sky(v,s,k=0){const c=$('sky'),H=SH(),[g,W]=fit(c,H);place(W,H);const n=Math.round(v/per());
  g.fillStyle='#d2eafb';for(const[x,y,r]of[[.12,.3,60],[.17,.34,46],[.55,.16,50],[.6,.2,38],[.86,.5,64],[.92,.53,44]]){g.beginPath();g.arc(x*W,y*H,r,0,7);g.fill()}
  g.fillStyle='#5f9b63';g.beginPath();g.moveTo(0,H);g.lineTo(0,H-26);g.quadraticCurveTo(W*.3,H-58,W*.6,H-28);g.quadraticCurveTo(W*.85,H-8,W,H-34);g.lineTo(W,H);g.fill();
  pts.forEach(([x,y,z,S],i)=>{const lost=i<n,r=S*.37;let Y=y;if(s.done&&lost){Y-=k*k*(H+90)*(1+z*.9);x+=Math.sin(k*5+z*9)*14*k;if(Y<-50)return}
   g.strokeStyle='#1c1e2755';g.lineWidth=1;g.beginPath();g.moveTo(x,Y+r);if(s.done&&!lost)g.quadraticCurveTo(x+6*(z-.5),(Y+H)/2,x+(z-.5)*20,H-18*k-12*(1-k));else g.quadraticCurveTo(x+4,Y+r*1.7,x-2,Y+r*2.3);g.stroke();
   g.fillStyle=lost?'#ff5d3d':bal[Math.floor(z*5)];g.beginPath();g.ellipse(x,Y,r*.86,r,0,0,7);g.fill();g.beginPath();g.moveTo(x-r*.18,Y+r*1.16);g.lineTo(x+r*.18,Y+r*1.16);g.lineTo(x,Y+r*.9);g.fill();
   g.fillStyle='#ffffff90';g.beginPath();g.ellipse(x-r*.32,Y-r*.4,r*.14,r*.24,.5,0,7);g.fill()});
- if(s.done){const p=pts[Math.min(370,s.g)],x=s.g?p[0]:4;line(g,x,H-60);tag(g,x,W,8,'Your guess: '+s.g)}}
+ if(s.done){const p=pts[Math.min(pts.length-1,Math.round(s.g/per()))],x=s.g?p[0]:4;line(g,x,H-60);tag(g,x,W,8,'Your guess: '+s.g)}}
 const DEM=[18, 48, 72, 46, 24, 20, 26, 58, 98, 104, 66, 36, 18];
-function crowd(v,s){const c=$('crowd'),W=c.clientWidth,cols=W>1000?50:W>560?40:25,rows=1000/cols,cw=W/cols,ch=Math.max(14,Math.min(cw*1.15,24)),[g]=fit(c,rows*ch),z=Math.min(cw*.8,ch*.86);
- for(let i=0;i<1000;i++){const q=Math.floor(i/rows),x=q*cw+cw/2+(rnd(i)-.5)*cw*.14,y=(i%rows)*ch+ch*.08;g.fillStyle=i<76?'#fff':i<76+Math.round(v)?'#ff7a5c':'#5b86cf';g.beginPath();g.arc(x,y+z*.24,z*.22,0,7);g.fill();g.beginPath();g.roundRect(x-z*.33,y+z*.5,z*.66,z*.48,[z*.3,z*.3,0,0]);g.fill()}
+function crowd(v,s){const c=$('crowd'),W=c.clientWidth,cols=W>1000?50:40,rows=1000/cols,cw=W/cols,ch=sm()?cw*1.08:Math.max(14,Math.min(cw*1.15,24)),[g]=fit(c,rows*ch),z=Math.min(cw*.8,ch*.86);
+ for(let i=0;i<1000;i++){const q=Math.floor(i/rows),x=q*cw+cw/2+(rnd(i)-.5)*cw*.14,y=(i%rows)*ch+ch*.08;g.fillStyle=i<76?'#fff':i<76+Math.round(v)?'#ff7a5c':'#5b86cf';g.beginPath();if(sm()){g.arc(q*cw+cw/2,(i%rows+.5)*ch,cw*.37,0,7);g.fill();continue}g.arc(x,y+z*.24,z*.22,0,7);g.fill();g.beginPath();g.roundRect(x-z*.33,y+z*.5,z*.66,z*.48,[z*.3,z*.3,0,0]);g.fill()}
  if(s.done){const x=Math.min(W-2,(76+s.g)/rows*cw);line(g,x,rows*ch);tag(g,x,W,6,'Your guess: +'+s.g)}}
 const plan=v=>{const f=v/29.95;return DEM.map(d=>{const m=Math.max(6,Math.ceil(d*.39-1e-9));return f<=1?28+(m-28)*f:m*(1-v/100)/.7005})};
-function crew(v,s){const c=$('crew'),H=innerWidth<600?320:370,[g,W]=fit(c,H),cw=W/13,top=46,base=H-34,u=(base-top)/44,p=plan(v),nar=cw<40;
+function crew(v,s){const c=$('crew'),H=sm()?290:370,[g,W]=fit(c,H),cw=W/13,top=46,base=H-34,u=(base-top)/44,p=plan(v),nar=cw<40;
  g.textAlign='center';DEM.forEach((d,i)=>{const x=i*cw,m=Math.max(6,Math.ceil(d*.39-1e-9));
   g.fillStyle='#f0b73a';box(g,x+cw*.06,base-m*u,cw*.88,m*u,6);
-  const n=Math.round(p[i]),k=nar?2:4,rw=cw*.8/k,R=Math.min(rw,u*k)*.42;for(let j=0;j<n;j++){const X=x+cw*.1+rw*(j%k+.5),Y=base-u*k*(Math.floor(j/k)+.5);g.fillStyle='#1c1e27';g.beginPath();g.arc(X,Y,R,0,7);g.fill()}
+  const n=Math.round(p[i]/(nar?2:1)),k=nar?2:4,rw=cw*.8/k,dy=u*k*(nar?2:1),R=Math.min(rw,dy)*.42;for(let j=0;j<n;j++){const X=x+cw*.1+rw*(j%k+.5),Y=base-dy*(Math.floor(j/k)+.5);g.fillStyle='#1c1e27';g.beginPath();g.arc(X,Y,R,0,7);g.fill()}
   g.fillStyle='#1c1e27';g.font='600 '+(nar?13:15)+'px Overpass,Arial';const hr=10+i,L=(hr>12?hr-12:hr)+(nar?'':hr<12?' am':' pm');if(!nar||i%2===0)g.fillText(L,x+cw/2,H-10)});
  g.textAlign='left';g.font='800 '+(nar?14:16)+'px Overpass,Arial';g.fillText('Couriers needed at each hour',8,20);const w=g.measureText('Couriers needed at each hour').width;g.fillStyle='#f0b73a';box(g,w+18,8,26,14,4);
  const hrs=Math.round(364*(1-v/100));g.fillStyle='#1c1e27';g.textAlign='right';g.fillText(hrs+' hours',W-8,20);g.textAlign='left'}
@@ -215,7 +222,7 @@ for(const k in G){const o=G[k],sec=$(k),r=$(k+'r'),out=$(k+'o'),play=sec.querySe
  got.querySelector('button').onclick=()=>{id++;s.done=false;s.k=0;play.hidden=false;got.hidden=true;s.set(s.g);score();r.focus()}}
 const drag=(el,f)=>{let on=false;el.addEventListener('pointerdown',e=>{on=true;el.setPointerCapture(e.pointerId);f(e)});el.addEventListener('pointermove',e=>on&&f(e));for(const x of['pointerup','pointercancel'])el.addEventListener(x,()=>on=false)};
 drag($('lot'),e=>{const b=$('lot').getBoundingClientRect();S.a.set((e.clientX-b.left)/b.width*100)});
-drag($('sky'),e=>{const b=$('sky').getBoundingClientRect(),x=e.clientX-b.left;S.b.set(pts.filter(p=>p[0]<x).length)});
+drag($('sky'),e=>{const b=$('sky').getBoundingClientRect(),x=e.clientX-b.left;S.b.set(pts.filter(p=>p[0]<x).length*per())});
 const pull=(id,k,f)=>drag($(id),e=>{const b=$(id).getBoundingClientRect();S[k].set(f((e.clientX-b.left)/b.width))});
 pull('crowd','g',x=>x*1000-76);pull('crew','h',x=>x*70);pull('aim','f',x=>x*35);
 {let y0=0,g0=0;$('letter').addEventListener('pointerdown',e=>{y0=e.clientY;g0=S.c.g});drag($('letter'),e=>{const u=$('mail').getScreenCTM().a;S.c.set(g0-(e.clientY-y0)/u/24)})}
