@@ -50,12 +50,12 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 #a{background:var(--road);color:#fff;padding-top:0}
 #a .top{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;padding-block:18px;}
 #a .top b{font-weight:800}#a nav{display:flex;gap:8px;overflow-x:auto;padding-block:4px 6px;margin-bottom:clamp(20px,3vw,36px)}#a nav a{flex:none;padding:9px 16px 7px;border-radius:8px;background:#fff2;text-decoration:none;font-weight:600}#a nav a:hover{background:#fff4}#a canvas{margin-block:clamp(20px,2.6vw,34px)}
-@media(max-width:600px){#a{display:flex;flex-direction:column;padding-top:0}#a .top{width:100%;margin:0;padding-block:20px 28px;align-items:baseline;font-size:16px}#a .role{display:block}#a canvas{margin-block:24px 16px}
-#a nav{order:9;width:100%;flex-wrap:wrap;overflow:visible;margin:32px 0 0;padding-block:0}#a nav::before{content:"Jump to a question";flex:0 0 100%;font-weight:800}}
+@media(max-width:600px){#a{display:flex;flex-direction:column;padding-top:0}#a .top{width:100%;margin:0;padding-block:20px 18px;align-items:baseline;font-size:16px}#a .role{display:block}#a canvas{margin-block:24px 16px}
+#a nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:0 0 28px;padding-block:0}#a nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:3px 4px 0;font-size:15px;white-space:nowrap}}
 </style>
 <section class="game" id="a">
 <header class="in top"><span><b>Ekene Okafor</b><span class="d">, </span><span class="role">Revenue Growth and Strategy, Toronto</span></span><a href="#answers" id="hurry">In a hurry? See the answers</a></header>
-<nav class="in" aria-label="Jump to a question"><a href="#a">Pricing</a><a href="#b">Lead routing</a><a href="#f">Forecasting</a><a href="#c">Customer emails</a><a href="#g">Offer targeting</a><a href="#h">Operations</a></nav>
+<nav class="in" aria-label="Jump to a question"><a href="#a">Pricing</a><a href="#b">Lead routing</a><a href="#f">Forecasting</a><a href="#c"><span class="d">Customer emails</span><span class="m">Emails</span></a><a href="#g"><span class="d">Offer targeting</span><span class="m">Targeting</span></a><a href="#h">Operations</a></nav>
 <div class="in ask"><div><h1>Take a guess: how much of this lot is stuck?</h1></div>
 <p>A used car retailer has 600 parking spots. Cars that never sell are 16% of the cars it buys. Drag across the lot to show how much space you think they take up.<span class="m"> Each car here stands for 6 spots.</span></p></div>
 <canvas id="lot" height="380" role="img" aria-label="A parking lot with 600 cars. Red cars show the share taken up by cars that never sell."></canvas>
