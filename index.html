@@ -140,16 +140,23 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 <p class="note">A made-up city, with simulated orders.</p></div></div>
 </section>
 <style>
+#t{background:#3b3f4b;color:#fff}#t .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:32px 72px;align-items:center;justify-content:center}
+#t p{max-width:42ch;margin-top:16px}#t .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}#t .acts button+button{background:none;color:inherit;border:2px solid currentColor}
+#slot{overflow:hidden;border-top:10px solid #1c1e27;border-radius:6px 6px 0 0;padding-inline:14px}#ticket{width:100%;cursor:default;touch-action:auto}
+#slot.print #ticket{animation:print 1.8s steps(18) both}@keyframes print{from{transform:translateY(-100%)}}
+#list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:760px){#t .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="game" id="t"><div class="in"><div><h2 id="th">Your ticket</h2><p id="tm"></p>
+<div class="acts"><button id="save">Save my ticket</button><button id="copy">Copy the link</button></div><p id="said" role="status"></p></div>
+<div id="slot"><canvas id="ticket" aria-hidden="true"></canvas><ul id="list"></ul></div></div></section>
+<style>
 #d{padding-block:clamp(36px,5vw,72px)}#d h2{margin-bottom:28px}#d .more{margin-top:clamp(36px,5vw,64px)}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 48px;margin:0}dt{font-weight:900;font-size:21px}dd{margin:12px 0 0}dd a{display:block;font-weight:600}
-.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 28px;padding-block:14px;align-items:center}.row b{font-weight:800}
-.bar{position:relative;height:40px;border-radius:6px;background:var(--line)}.bar i{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--hot);transition:width .6s}.bar u{position:absolute;top:-5px;bottom:-5px;width:4px;margin-left:-2px;border-radius:2px;background:var(--text)}
-.row small{grid-column:2;font-size:15px}details{margin-top:28px;border-top:2px solid var(--line);padding-top:18px}summary{font-weight:800;font-size:19px;cursor:pointer;min-height:44px}details li{margin-bottom:10px;max-width:70ch}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.row small{grid-column:1}}
+details{border-bottom:2px solid var(--line);padding-bottom:18px}summary{font-weight:800;font-size:19px;cursor:pointer;min-height:44px}details li{margin-bottom:10px;max-width:70ch}
 #e{background:var(--road);color:#fff;padding-block:clamp(36px,5vw,64px)}#e .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px}#e p{max-width:52ch;margin-top:14px}#e ul{list-style:none;margin:0;padding:0;font-size:19px;font-weight:600}#e li{padding-block:8px}
 @media(max-width:760px){#e .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="d"><div class="in"><h2>How your guesses compare</h2><div id="score"></div>
-<details id="answers"><summary>Just show me the answers</summary><ul>
+<section id="d"><div class="in"><details id="answers"><summary>Just show me the answers</summary><ul>
 <li><b>Used cars:</b> cars that never sell are 16% of cars but take up 34% of parking time. A better plan earns $7.5M a year from the same lot, against $3.4M. <a href="https://github.com/ekene-ok/used-car-pricing-playbook">Project</a></li>
 <li><b>Sales leads:</b> 158 of 371 leads were never assigned to anyone, and only 117 heard back within a day. <a href="https://github.com/ekene-ok/crm-data-hygiene-audit">Project</a></li>
 <li><b>Customer emails:</b> the emails lifted renewals by 3.9 points. Open rates made it look like 11.9. <a href="https://github.com/ekene-ok/customer-value-emails">Project</a></li>
@@ -211,8 +218,25 @@ function mail(v){const y=298-v*24;$('letter').setAttribute('transform',`translat
 const G={a:{real:34.2,show:v=>Math.round(v)+'%',draw:lot,off:d=>d?`You were ${d} ${d>1?'points':'point'} off`:'Spot on'},b:{real:158,show:v=>''+Math.round(v),draw:sky,off:d=>d?`of 371. You were ${d} off`:'of 371. Spot on'},c:{real:3.9,show:v=>''+Math.round(v),draw:mail,off:d=>d?`for every 100. You were ${d} off`:'for every 100. Spot on'},
 f:{real:24.7,show:v=>'$'+(Math.round(v)/10).toFixed(1)+'M',draw:aim,off:d=>d?`You were $${(d/10).toFixed(1)}M off`:'Spot on'},g:{real:6,show:v=>'+'+Math.round(v),draw:crowd,off:d=>d?`visits per 1,000. You were ${d} off`:'visits per 1,000. Spot on'},h:{real:30,show:v=>Math.round(v)+'%',draw:crew,off:d=>d?`fewer hours. You were ${d} ${d>1?'points':'point'} off`:'fewer hours. Spot on'}};
 const S={};
-const rows=[['a','Lot taken up by cars that never sell',100,'34%'],['b','Leads nobody owned, out of 371',371,'158'],['f','What the sales team really sold, against a $3.5M forecast',35,'$2.5M'],['c','Customers the emails kept, per 100',12,'3.9'],['g','Extra visits from a smart model, per 1,000',150,'6'],['h','Courier hours you can cut',70,'30%']];
-function score(){$('score').innerHTML=rows.map(([k,t,m,r])=>{const s=S[k];return`<div class="row"><b>${t}</b><div class="bar">${s.done?`<i style="width:${G[k].real/m*100}%"></i><u style="left:${s.g/m*100}%"></u>`:''}</div><small>${s.done?`Really ${k==='g'?'+':''}${r}. You said ${G[k].show(s.g)}.`:`<a href="#${k}">Make your guess first</a>`}</small></div>`}).join('')}
+const rows=[['a','Lot full of cars that never sell',100,'34%'],['b','Leads nobody picked up',371,'158'],['f','What the team really sold',35,'$2.5M'],['c','Customers the emails kept',12,'About 4'],['g','Extra visits from the model',150,'+6'],['h','Courier hours you can cut',70,'30%']];
+const near=([k,,m])=>S[k].done&&Math.abs(S[k].g-G[k].real)<=m*.1;
+const done=()=>rows.filter(q=>S[q[0]].done).length,hits=()=>rows.filter(near).length;
+const word=n=>['Bold guesses','Nice try','Getting warm','Good instincts','Sharp eye','So close','Are you me?'][n];
+function paper(c,w,d,bg){const H=640,z=w/380;c.width=w*d;c.height=H*z*d;c.style.height=H*z+'px';const g=c.getContext('2d');g.setTransform(z*d,0,0,z*d,0,0);g.clearRect(0,0,380,H);if(bg){g.fillStyle=bg;g.fillRect(0,0,380,H)}
+ const f=(s,x,y,sz,wt=600,al='left',col='#1c1e27')=>{g.font=wt+' '+sz+'px Overpass,Arial';g.textAlign=al;g.fillStyle=col;g.fillText(s,x,y)},rule=y=>{g.strokeStyle='#1c1e2755';g.lineWidth=1.5;g.setLineDash([5,5]);g.beginPath();g.moveTo(24,y);g.lineTo(356,y);g.stroke();g.setLineDash([])};
+ g.fillStyle='#fffaf0';g.beginPath();g.moveTo(0,0);g.lineTo(380,0);g.lineTo(380,628);for(let x=380;x>0;x-=20){g.lineTo(x-10,640);g.lineTo(x-20,628)}g.fill();
+ g.fillStyle='#ff5d3d';g.fillRect(0,0,380,74);f('Guessing ticket',24,48,32,900);
+ const t=new Date();f('Issued '+t.toLocaleDateString('en-CA',{month:'short',day:'numeric',year:'numeric'}),24,102,14);f(hits()+' of '+done()+' close',356,102,14,800,'right');rule(116);
+ rows.forEach((q,i)=>{const y=142+i*62,s=S[q[0]];f(q[1],24,y,17,800);if(s.done){f('You said '+G[q[0]].show(s.g),24,y+22,15);f('Really '+q[3].replace('About','about'),356,y+22,15,800,'right');if(near(q)){g.strokeStyle='#2f7d3b';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(336,y-7);g.lineTo(343,y);g.lineTo(356,y-14);g.stroke();g.lineCap='butt'}}else f('No guess yet',24,y+22,15,600,'left','#6b6d76');if(i<5){g.fillStyle='#1c1e2718';g.fillRect(24,y+33,332,1)}});
+ rule(500);f('Amount owing',24,521,14);f('One coffee chat',24,542,18,900);f('with Ekene',24,562,18,900);
+ for(let i=0,x=24;x<230;i++){const b=1+Math.floor(rnd(i+5)*4);g.fillStyle='#1c1e27';g.fillRect(x,576,b,32);x+=b+2+Math.floor(rnd(i+60)*3)}f('ekene-ok.github.io',356,597,13,800,'right');
+ if(done()===6){g.save();g.translate(268,540);g.rotate(-.13);g.font='900 21px Overpass,Arial';const W=g.measureText(word(hits())).width+24;g.globalAlpha=.92;g.fillStyle='#fffaf0';g.beginPath();g.roundRect(-W/2,-19,W,38,7);g.fill();g.strokeStyle='#d43a1c';g.lineWidth=3.5;g.stroke();g.textAlign='center';g.fillStyle='#d43a1c';g.fillText(word(hits()),0,8);g.restore()}}
+let printed=false;
+function score(){const n=done(),c=$('ticket');paper(c,c.clientWidth||352,Math.min(devicePixelRatio||1,2));
+ $('th').textContent=n<6?'Your ticket is still printing':'Here\'s your ticket';
+ $('tm').textContent=n<6?`You've answered ${n} of 6. Finish the rest to get your stamp.`:`You were close on ${hits()} of 6. Save it, send it to someone, and see if they can beat you.`;
+ $('save').hidden=n===0;$('list').innerHTML=rows.map(([k,t,,r])=>`<li>${t}: ${S[k].done?`you said ${G[k].show(S[k].g)}, really ${r}`:'no guess yet'}</li>`).join('');
+ if(n===6&&!printed){printed=true;const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){$('slot').classList.add('print');io.disconnect()}},{threshold:.05});io.observe($('slot'))}}
 for(const k in G){const o=G[k],sec=$(k),r=$(k+'r'),out=$(k+'o'),play=sec.querySelector('.play'),got=sec.querySelector('.got'),s=S[k]={g:+r.value,done:false,v:+r.value,k:0};let id=0;
  s.draw=()=>o.draw(s.v,s,s.k);
  s.set=v=>{if(s.done)return;s.g=s.v=Math.max(+r.min,Math.min(+r.max,Math.round(v)));r.value=s.g;out.value=o.show(s.g);s.draw()};
@@ -226,6 +250,9 @@ drag($('sky'),e=>{const b=$('sky').getBoundingClientRect(),x=e.clientX-b.left;S.
 const pull=(id,k,f)=>drag($(id),e=>{const b=$(id).getBoundingClientRect();S[k].set(f((e.clientX-b.left)/b.width))});
 pull('crowd','g',x=>x*1000-76);pull('crew','h',x=>x*70);pull('aim','f',x=>x*35);
 {let y0=0,g0=0;$('letter').addEventListener('pointerdown',e=>{y0=e.clientY;g0=S.c.g});drag($('letter'),e=>{const u=$('mail').getScreenCTM().a;S.c.set(g0-(e.clientY-y0)/u/24)})}
+$('save').onclick=()=>{const c=document.createElement('canvas');paper(c,380,3,'#3b3f4b');c.toBlob(async b=>{const f=new File([b],'my-guessing-ticket.png',{type:'image/png'});
+ try{if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();$('said').textContent='Saved to your downloads.'}catch(e){if(e.name!=='AbortError')$('said').textContent='That didn\'t work here. You can take a screenshot instead.'}})};
+$('copy').onclick=()=>navigator.clipboard.writeText('https://ekene-ok.github.io').then(()=>$('said').textContent='Link copied.',()=>$('said').textContent='Here it is: ekene-ok.github.io');
 $('hurry').onclick=()=>{$('answers').open=true};
-const ro=new ResizeObserver(()=>{for(const k of'abgh')S[k].draw()});ro.observe($('lot'));S.c.draw();S.f.draw();score();document.fonts?.ready.then(()=>{for(const k of'abgh')S[k].draw()});
+const ro=new ResizeObserver(()=>{for(const k of'abgh')S[k].draw();score()});ro.observe($('lot'));S.c.draw();S.f.draw();document.fonts?.ready.then(()=>{for(const k of'abgh')S[k].draw();score()});
 }</script></body></html>
