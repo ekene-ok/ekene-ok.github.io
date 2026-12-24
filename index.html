@@ -11,7 +11,9 @@
 <meta property="og:url" content="https://ekene-ok.github.io/">
 <meta property="og:image" content="https://ekene-ok.github.io/preview.png">
 <meta name="twitter:card" content="summary_large_image">
-<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap" rel="stylesheet">
+<script>/* show the page once it is ready, so nothing jumps */document.documentElement.classList.add("wait");setTimeout(()=>document.documentElement.classList.remove("wait"),1500)</script><style>.wait body{visibility:hidden}</style>
+<link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Overpass;src:url(fonts/overpass-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap}</style>
 <style>
 :root{color-scheme:light dark;--road:#474b59;--sky:#a6d4f7;--pink:#f9b9c6;--hot:#ff5d3d;--ink:#1c1e27;--page:light-dark(#fff,#1c1e27);--text:light-dark(#1c1e27,#f4f1ee);--line:light-dark(#d9d8d6,#454957)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -151,10 +153,11 @@ button:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid currentCol
 <div class="acts"><button id="save">Save my ticket</button><button id="copy">Copy the link</button></div><p id="said" role="status"></p></div>
 <div id="slot"><canvas id="ticket" aria-hidden="true"></canvas><ul id="list"></ul></div></div></section>
 <style>
-#d{padding-block:clamp(36px,5vw,72px)}#d h2{margin-bottom:28px}#d .more{margin-top:clamp(36px,5vw,64px)}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 48px;margin:0}dt{font-weight:900;font-size:21px}dd{margin:12px 0 0}dd a{display:block;font-weight:600}
+#d{padding-block:clamp(36px,5vw,72px)}#d h2{margin-bottom:28px}#d .more{margin-top:clamp(36px,5vw,64px)}dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px 48px;margin:0}dt{font-weight:900;font-size:21px}dd{margin:4px 0 0}dd a{display:block;padding-block:9px;text-decoration:none}dd b{display:block;font-weight:600;text-decoration:underline;text-underline-offset:3px}dd span{display:block;margin-top:2px}dd a:hover b{text-decoration-thickness:3px}
 details{border-bottom:2px solid var(--line);padding-bottom:18px}summary{font-weight:800;font-size:19px;cursor:pointer;min-height:44px}details li{margin-bottom:10px;max-width:70ch}
-#e{background:var(--road);color:#fff;padding-block:clamp(36px,5vw,64px)}#e .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px}#e p{max-width:52ch;margin-top:14px}#e ul{list-style:none;margin:0;padding:0;font-size:19px;font-weight:600}#e li{padding-block:8px}
+#e{background:var(--road);color:#fff;padding-block:clamp(36px,5vw,64px)}#e .in{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px}#e p{max-width:52ch;margin-top:14px}#e ul{list-style:none;margin:0;padding:0;font-size:19px;font-weight:600}#e li a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:760px){#e .in{grid-template-columns:minmax(0,1fr)}}
+#hurry{display:inline-flex;align-items:center;min-height:44px}.game a,#answers a{padding-block:11px}
 </style>
 <section id="d"><div class="in"><details id="answers"><summary>Just show me the answers</summary><ul>
 <li><b>Used cars:</b> cars that never sell are 16% of cars but take up 34% of parking time. A better plan earns $7.5M a year from the same lot, against $3.4M. <a href="https://github.com/ekene-ok/used-car-pricing-playbook">Project</a></li>
@@ -164,9 +167,9 @@ details{border-bottom:2px solid var(--line);padding-bottom:18px}summary{font-wei
 <li><b>Offer targeting:</b> one email to everyone brought 76 extra visits for every 1,000 customers. A model added about 6 more, which could be luck. <a href="https://github.com/ekene-ok/campaign-uplift-targeting">Project</a></li>
 <li><b>Food delivery:</b> staffing to the lunch and dinner rush needs 30% fewer courier hours, worth about $875,000 a year in one city. <a href="https://github.com/ekene-ok/marketplace-supply-simulation">Project</a></li></ul></details>
 <h2 class="more">More questions I've worked on</h2><dl>
-<div><dt>Helping sales teams</dt><dd><a href="https://github.com/ekene-ok/merchant-agreement-rollout">Does training reps first get more customers signed?</a> Yes: 25% by week 6, against 13%.</dd><dd><a href="https://github.com/ekene-ok/territory-quota-planning">Are sales territories and quotas fair?</a> Moving a quarter of accounts lets the stronger rep win more often.</dd></div>
-<div><dt>Keeping customers</dt><dd><a href="https://github.com/ekene-ok/customer-health-score">Can we tell who's about to leave?</a> A better score spots 45% of the revenue that later leaves, up from 26%.</dd><dd><a href="https://github.com/ekene-ok/trial-activation-milestone">What makes a free trial turn into a customer?</a> Sending a first invoice by day 3.</dd></div>
-<div><dt>Launching and running things</dt><dd><a href="https://github.com/ekene-ok/gtm-launch-playbook">How do you know if a launch worked?</a> This one hit 3 of its 4 goals.</dd><dd><a href="https://github.com/ekene-ok/hubspot-lifecycle-routing">Do new leads reach the right person fast enough?</a> New rules took replies within a day from 30% to 78%.</dd></div></dl></div></section>
+<div><dt>Helping sales teams</dt><dd><a href="https://github.com/ekene-ok/merchant-agreement-rollout"><b>Does training reps first get more customers signed?</b><span>Yes: 25% by week 6, against 13%.</span></a></dd><dd><a href="https://github.com/ekene-ok/territory-quota-planning"><b>Are sales territories and quotas fair?</b><span>Moving a quarter of accounts lets the stronger rep win more often.</span></a></dd></div>
+<div><dt>Keeping customers</dt><dd><a href="https://github.com/ekene-ok/customer-health-score"><b>Can we tell who's about to leave?</b><span>A better score spots 45% of the revenue that later leaves, up from 26%.</span></a></dd><dd><a href="https://github.com/ekene-ok/trial-activation-milestone"><b>What makes a free trial turn into a customer?</b><span>Sending a first invoice by day 3.</span></a></dd></div>
+<div><dt>Launching and running things</dt><dd><a href="https://github.com/ekene-ok/gtm-launch-playbook"><b>How do you know if a launch worked?</b><span>This one hit 3 of its 4 goals.</span></a></dd><dd><a href="https://github.com/ekene-ok/hubspot-lifecycle-routing"><b>Do new leads reach the right person fast enough?</b><span>New rules took replies within a day from 30% to 78%.</span></a></dd></div></dl></div></section>
 <footer id="e"><div class="in"><div><h2>I like figuring out what's working, what isn't and what to change.</h2><p>I started out helping clients get set up on new software. Now I work in Revenue Growth and Strategy, so I get to look at why people buy, why they don't, and what we should try next. I also did my Masters in Management, Analytics at Ivey.</p></div>
 <ul><li><a href="https://github.com/ekene-ok">All my projects on GitHub</a></li><li><a href="https://linkedin.com/in/cnokafor">LinkedIn</a></li><li><a href="mailto:ecnokafor@gmail.com">ecnokafor@gmail.com</a></li></ul></div></footer>
 <script>{
@@ -255,4 +258,5 @@ $('save').onclick=()=>{const c=document.createElement('canvas');paper(c,380,3,'#
 $('copy').onclick=()=>navigator.clipboard.writeText('https://ekene-ok.github.io').then(()=>$('said').textContent='Link copied.',()=>$('said').textContent='Here it is: ekene-ok.github.io');
 $('hurry').onclick=()=>{$('answers').open=true};
 const ro=new ResizeObserver(()=>{for(const k of'abgh')S[k].draw();score()});ro.observe($('lot'));S.c.draw();S.f.draw();document.fonts?.ready.then(()=>{for(const k of'abgh')S[k].draw();score()});
-}</script></body></html>
+}</script>
+<script>document.documentElement.classList.remove("wait")</script></body></html>
